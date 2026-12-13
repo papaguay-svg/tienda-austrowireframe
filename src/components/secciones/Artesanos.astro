@@ -1,0 +1,20 @@
+---
+const talleres = [
+  { nombre: "Taller Paja Fina", ciudad: "Sígsig", especialidad: "Sombreros de paja toquilla" },
+  { nombre: "Barro y Fuego", ciudad: "Cuenca", especialidad: "Cerámica utilitaria y decorativa" },
+  { nombre: "Hilos de Plata", ciudad: "Chordeleg", especialidad: "Joyería en filigrana" },
+];
+---
+
+<section class="page-container" aria-labelledby="tit-artesanos">
+  <h2 id="tit-artesanos" class="page-subtitle">Nuestros artesanos</h2>
+  <div class="grid-3">
+    {talleres.map((t) => (
+      <article class="card">
+        <span class="badge">{t.ciudad}</span>
+        <h3>{t.nombre}</h3>
+        <p>{t.especialidad}</p>
+      </article>
+    ))}
+  </div>
+</section>

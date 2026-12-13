@@ -1,0 +1,56 @@
+---
+// Slider con imágenes de trabajos realizados.
+// Para agregar fotos: añade una línea al arreglo (src es la ruta de la imagen).
+const imagenes = [
+  { src: "/svg/sombrero.svg", alt: "Sombrero de paja toquilla", bg: "bg-crema" },
+  { src: "/svg/jarron.svg", alt: "Jarrón de cerámica esmaltada", bg: "bg-menta" },
+  { src: "/svg/aretes.svg", alt: "Aretes de filigrana de plata", bg: "bg-lavanda" },
+  { src: "/svg/macana.svg", alt: "Macana tejida a mano", bg: "bg-melocoton" },
+  { src: "/svg/taza.svg", alt: "Taza artesanal de barro", bg: "bg-crema" },
+  { src: "/svg/bolso.svg", alt: "Bolso tejido en fibra", bg: "bg-menta" },
+];
+---
+
+<section class="slider" aria-label="Trabajos realizados" data-slider>
+  <button type="button" class="slider-btn prev" aria-label="Imagen anterior" data-prev>&#10094;</button>
+
+  <div class="slider-viewport">
+    {imagenes.map((img, i) => (
+      <figure class:list={["slide", img.bg, { activo: i === 0 }]}>
+        <img src={img.src} alt={img.alt} />
+        <figcaption>{img.alt}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <button type="button" class="slider-btn next" aria-label="Imagen siguiente" data-next>&#10095;</button>
+
+  <div class="slider-dots">
+    {imagenes.map((_, i) => (
+      <button
+        type="button"
+        class:list={["dot", { activo: i === 0 }]}
+        aria-label={`Ir a la imagen ${i + 1}`}
+        data-dot={i}
+      ></button>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-slider]").forEach((slider) => {
+    const slides = slider.querySelectorAll(".slide");
+    const dots = slider.querySelectorAll(".dot");
+    let actual = 0;
+
+    function mostrar(indice) {
+      actual = (indice + slides.length) % slides.length;
+      slides.forEach((s, n) => s.classList.toggle("activo", n === actual));
+      dots.forEach((d, n) => d.classList.toggle("activo", n === actual));
+    }
+
+    slider.querySelector("[data-prev]").addEventListener("click", () => mostrar(actual - 1));
+    slider.querySelector("[data-next]").addEventListener("click", () => mostrar(actual + 1));
+    dots.forEach((d, n) => d.addEventListener("click", () => mostrar(n)));
+  });
+</script>

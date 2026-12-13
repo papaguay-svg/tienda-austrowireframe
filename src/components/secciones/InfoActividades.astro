@@ -1,0 +1,21 @@
+---
+// Columna izquierda del <main> en el inicio: "Información de actividades".
+// Cambia estos textos por las actividades reales de la tienda.
+const actividades = [
+  { titulo: "Feria artesanal", detalle: "Fines de semana · Cuenca" },
+  { titulo: "Talleres de tejido", detalle: "Aprende con maestros artesanos" },
+  { titulo: "Nuevos productos", detalle: "Colecciones de cerámica y joyería" },
+];
+---
+
+<aside class="card info-actividades" aria-labelledby="tit-actividades">
+  <h2 id="tit-actividades">Información de actividades</h2>
+  <ul>
+    {actividades.map((a) => (
+      <li>
+        <strong>{a.titulo}</strong>
+        <span>{a.detalle}</span>
+      </li>
+    ))}
+  </ul>
+</aside>

@@ -1,0 +1,25 @@
+---
+// Header: logo + nombre de la tienda + botones de sesión (según el boceto)
+const botonesSesion = [
+  { icono: "👤", label: "Iniciar sesión" },
+  { icono: "📝", label: "Registrarse" },
+  { icono: "⚙️", label: "Mi cuenta" },
+];
+---
+
+<header class="navbar">
+  <div class="navbar-container">
+    <a href="/" class="brand">
+      <img src="/logo.svg" alt="Logo de Tienda Austro" width="48" height="48" />
+      <span class="brand-name">Tienda Austro</span>
+    </a>
+
+    <div class="session-buttons">
+      {botonesSesion.map((b) => (
+        <button type="button" class="session-btn" title={b.label} aria-label={b.label}>
+          {b.icono}
+        </button>
+      ))}
+    </div>
+  </div>
+</header>

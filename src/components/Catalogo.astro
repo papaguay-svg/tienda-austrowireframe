@@ -1,0 +1,27 @@
+---
+import { productos } from "../data/productos.js";
+---
+
+<div class="page-container">
+  <h1 class="page-title">Catálogo</h1>
+  <p class="page-subtitle">Mostrando {productos.length} productos · Precios con IVA incluido</p>
+
+  <div class="grid-3">
+    {productos.map((item) => (
+      <article class="card product-card">
+        <div class:list={["product-image", item.bgClass]}>
+          <img src={`/svg/${item.tipoSvg}.svg`} alt={item.nombre} width="140" height="110" />
+        </div>
+        <div class="product-body">
+          <span class="badge">{item.categoria}</span>
+          <h2>{item.nombre}</h2>
+          <p>{item.descripcion}</p>
+          <div class="product-bottom">
+            <span class="price">{item.precio}</span>
+            <button type="button" class="btn-add">Agregar</button>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>

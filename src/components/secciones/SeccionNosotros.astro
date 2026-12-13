@@ -1,0 +1,19 @@
+---
+// Sección "Nosotros": imagen a la izquierda y texto a la derecha.
+// nivel=1 cuando se usa como página principal (/nosotros), 2 dentro del inicio.
+const { nivel = 2 } = Astro.props;
+const Titulo = nivel === 1 ? "h1" : "h2";
+---
+
+<section class="page-container card nosotros-box" aria-labelledby="tit-nosotros">
+  <div class="nosotros-img bg-crema">
+    <img src="/svg/macana.svg" alt="Macana tejida a mano" />
+  </div>
+  <div class="nosotros-texto">
+    <Titulo id="tit-nosotros">Nosotros</Titulo>
+    <p>
+      Impulsamos el comercio justo y directo con talleres artesanales de Cuenca, Sígsig,
+      Gualaceo y Chordeleg.
+    </p>
+  </div>
+</section>

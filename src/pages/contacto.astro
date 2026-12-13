@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout titulo="Contacto - Tienda Austro">
+  <div class="page-container">
+    <h1 class="page-title">Contacto</h1>
+
+    <div class="contacto-grid">
+      <div class="contacto-main">
+        <section class="card" aria-labelledby="sec-escribenos">
+          <h2 id="sec-escribenos">Escríbenos</h2>
+          <form class="form-box" action="#" method="post">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" required />
+
+            <label for="correo">Correo</label>
+            <input id="correo" name="correo" type="email" required />
+
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="3" required></textarea>
+
+            <button type="submit" class="btn-add">Enviar</button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="sec-faq">
+          <h2 id="sec-faq">Preguntas frecuentes</h2>
+          <p><strong>¿Incluyen IVA?</strong> Sí, todos los precios ya lo incluyen.</p>
+          <p><strong>¿Hacen envíos?</strong> Sí, coordinamos entregas en Cuenca y envíos nacionales.</p>
+        </section>
+      </div>
+
+      <aside class="card contacto-aside" aria-label="Información de atención">
+        <h2>Atención</h2>
+        <p><strong>Horario:</strong> Lun–Vie 09:00–18:00</p>
+        <p><strong>Ubicación:</strong> Cuenca, Ecuador</p>
+        <p><strong>Redes:</strong> @tienda.austro</p>
+      </aside>
+    </div>
+  </div>
+</Layout>

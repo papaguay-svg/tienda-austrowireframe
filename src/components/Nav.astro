@@ -1,0 +1,21 @@
+---
+// Barra de navegación <nav>: va debajo del header
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const enlaces = [
+  { href: "/", label: "Inicio" },
+  { href: "/nosotros", label: "Nosotros" },
+  { href: "/catalogo", label: "Catálogo" },
+  { href: "/artesanos", label: "Nuestros artesanos" },
+  { href: "/contacto", label: "Contacto" },
+];
+---
+
+<nav class="menu-bar" aria-label="Navegación principal">
+  <div class="navbar-container nav-links">
+    {enlaces.map((item) => (
+      <a href={item.href} class:list={["nav-link", { active: pathname === item.href }]}>
+        {item.label}
+      </a>
+    ))}
+  </div>
+</nav>
